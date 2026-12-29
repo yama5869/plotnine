@@ -434,6 +434,11 @@ title: Changelog
 - The `area` computed by [](:class:`~plotnine.stat_hull`) is now the area of the
   convex hull, as documented. It was the perimeter of the hull.
 
+- [](:class:`~plotnine.geom_smooth`) / [](:class:`~plotnine.stat_smooth`)
+  with `fullrange=True` now evaluate the smooth at `n` points when `x` has an
+  integer dtype. They used only the two ends of the range, so a curved fit was
+  drawn as a straight line. ({{< issue 1185 >}})
+
 - The default `bw="nrd0"` bandwidth of [](:class:`~plotnine.geom_density`),
   [](:class:`~plotnine.geom_violin`), [](:class:`~plotnine.geom_sina`) and
   [](:class:`~plotnine.geom_beeswarm`) now falls back to the standard deviation

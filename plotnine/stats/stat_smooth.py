@@ -231,11 +231,8 @@ class stat_smooth(stat):
             # Not enough data to fit
             return frame.new(backend=data.implementation)
 
-        if x.dtype.kind == "i":
-            if self.params["fullrange"]:
-                xseq = scales.x.dimension()
-            else:
-                xseq = x_unique
+        if x.dtype.kind == "i" and not self.params["fullrange"]:
+            xseq = x_unique
         else:
             if self.params["fullrange"]:
                 rangee = scales.x.dimension()
