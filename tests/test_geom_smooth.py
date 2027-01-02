@@ -140,11 +140,12 @@ def test_discrete_x_fullrange():
     assert p == "discrete_x_fullrange"
 
 
-def test_integer_x_fullrange_is_evaluated_at_n_points():
-    # The curve must not depend on whether x is stored as int or float
-    data = pd.DataFrame({"x": range(1, 7), "y": [1, 4, 9, 16, 25, 36]})
+def test_integer_x_fullrange_is_evaluated_at_n_points() -> None:
+    x = np.arange(1, 7)
+    y = x**2
 
-    def smooth_data(data):
+    def smooth_data(x: np.ndarray) -> DataFrame:
+        data = DataFrame({"x": x, "y": y})
         p = (
             ggplot(data, aes("x", "y"))
             + geom_smooth(
@@ -157,8 +158,8 @@ def test_integer_x_fullrange_is_evaluated_at_n_points():
         )
         return p.layer_data()
 
-    int_x = smooth_data(data)
-    float_x = smooth_data(data.astype({"x": float}))
+    int_x = smooth_data(x)
+    float_x = smooth_data(x.astype(float))
 
     np.testing.assert_allclose(int_x["x"], np.linspace(0, 8, 20))
     np.testing.assert_allclose(int_x["y"], int_x["x"] ** 2, atol=1e-8)
