@@ -62,12 +62,12 @@ def test_exceptions():
 @pytest.mark.parametrize("xlim", [None, (1, 100)])
 @pytest.mark.parametrize("fun", [np.sqrt, lambda x: x**0.5])
 def test_log_scale(xlim, fun):
-    df = pd.DataFrame({"x": [1, 100]})
+    df = DataFrame({"x": [1, 100]})
     p = (
         ggplot(df, aes("x"))
         + stat_function(fun=fun, n=3, xlim=xlim)
         + scale_x_log10()
     )
-    layer = p.build().layers[0].data
+    layer = p.layer_data()
     np.testing.assert_allclose(layer["x"], [0, 1, 2])
     np.testing.assert_allclose(layer["y"], np.sqrt([1, 10, 100]))
