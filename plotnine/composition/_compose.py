@@ -129,8 +129,7 @@ class Compose:
     ...     + geom_point()
     ...     + labs(title="Manual transmission")
     ... )
-    >>> composed = left | right
-    >>> composed.show()  # doctest: +SKIP
+    >>> left | right  # doctest: +SKIP
     """
 
     _figure_state: _FigureState
