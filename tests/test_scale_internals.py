@@ -734,7 +734,9 @@ def test_missing_data_discrete_position_scale():
 
 
 @pytest.mark.parametrize("dtype", [None, object, "string", "category"])
-def test_missing_data_discrete_position_scale_dtypes(dtype):
+def test_missing_data_discrete_position_scale_dtypes(
+    dtype: str | type[object] | None,
+) -> None:
     # None, NaN and pd.NA all map to the position of the missing value
     x = pd.Series(["a", "b", None, "b"], dtype=dtype)
     sc = scale_x_discrete()
